@@ -1,0 +1,425 @@
+[
+  {
+    "scene": "1. Interrupt a streaming response",
+    "state": {
+      "conversation": "3b4a66d1-6035-48e1-af6e-980cf7118659",
+      "revision": 1,
+      "client_seq": 0,
+      "turns": [
+        {
+          "id": "7e0a15c9-842f-4dea-ba97-acdcad7a74bd",
+          "conversation": "3b4a66d1-6035-48e1-af6e-980cf7118659",
+          "request_id": "9e1a3aad-9fe9-4606-b12e-98dc3ccc2644",
+          "revision": 1,
+          "user_text": "Explain how AI agents work",
+          "response": "This ",
+          "status": "generating",
+          "route": "simulation",
+          "created": "2026-12-16T08:19:38.945856+00:00",
+          "finished": null,
+          "latency_ms": null
+        }
+      ],
+      "actions": [],
+      "reminders": [],
+      "facts": []
+    }
+  },
+  {
+    "scene": "2. Only the newer response survives",
+    "state": {
+      "conversation": "3b4a66d1-6035-48e1-af6e-980cf7118659",
+      "revision": 2,
+      "client_seq": 0,
+      "turns": [
+        {
+          "id": "7e0a15c9-842f-4dea-ba97-acdcad7a74bd",
+          "conversation": "3b4a66d1-6035-48e1-af6e-980cf7118659",
+          "request_id": "9e1a3aad-9fe9-4606-b12e-98dc3ccc2644",
+          "revision": 1,
+          "user_text": "Explain how AI agents work",
+          "response": "",
+          "status": "superseded",
+          "route": "simulation",
+          "created": "2026-12-16T08:19:38.945856+00:00",
+          "finished": "2026-12-16T08:19:39.113926+00:00",
+          "latency_ms": null
+        },
+        {
+          "id": "5cb2b760-f0a5-48e8-8050-73f6b58a1270",
+          "conversation": "3b4a66d1-6035-48e1-af6e-980cf7118659",
+          "request_id": "9119c8b0-7dbe-491e-ba26-d0bd668789a4",
+          "revision": 2,
+          "user_text": "Actually, summarize it in one sentence",
+          "response": "This is the offline simulation transport, not a model-generated answer. I received: Actually, summarize it in one sentence. In a live run, the selected LLM generates the response with conversation context.",
+          "status": "completed",
+          "route": "simulation",
+          "created": "2026-12-16T08:19:39.113926+00:00",
+          "finished": "2026-12-16T08:19:43.392852+00:00",
+          "latency_ms": 4266
+        }
+      ],
+      "actions": [],
+      "reminders": [],
+      "facts": []
+    }
+  },
+  {
+    "scene": "3. Prepare the 6 PM reminder",
+    "state": {
+      "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+      "revision": 1,
+      "client_seq": 0,
+      "turns": [
+        {
+          "id": "28e900f1-6d18-4293-93a2-8bec60edc54e",
+          "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+          "request_id": "cf97e244-c6da-4d82-b5bb-36b7c035aac2",
+          "revision": 1,
+          "user_text": "Remind me to call Rahul at 6 PM",
+          "response": "Validating the reminder…",
+          "status": "generating",
+          "route": "action",
+          "created": "2026-12-16T08:19:43.437758+00:00",
+          "finished": null,
+          "latency_ms": null
+        }
+      ],
+      "actions": [
+        {
+          "id": "28e900f1-6d18-4293-93a2-8bec60edc54e",
+          "revision": 1,
+          "reminder_id": "7fa33456-d57f-403d-9283-478273cef3da",
+          "task": "call Rahul",
+          "kind": "schedule",
+          "status": "pending",
+          "payload": "{\"kind\": \"schedule\", \"task\": \"call Rahul\", \"due_at\": \"2026-12-16T12:30:00+00:00\", \"display\": \"16 Dec 2026, 06:00 PM IST\", \"reminder_id\": \"7fa33456-d57f-403d-9283-478273cef3da\", \"correction\": false}"
+        }
+      ],
+      "reminders": [],
+      "facts": []
+    }
+  },
+  {
+    "scene": "4. Replace with 7 PM",
+    "state": {
+      "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+      "revision": 2,
+      "client_seq": 0,
+      "turns": [
+        {
+          "id": "28e900f1-6d18-4293-93a2-8bec60edc54e",
+          "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+          "request_id": "cf97e244-c6da-4d82-b5bb-36b7c035aac2",
+          "revision": 1,
+          "user_text": "Remind me to call Rahul at 6 PM",
+          "response": "",
+          "status": "superseded",
+          "route": "action",
+          "created": "2026-12-16T08:19:43.437758+00:00",
+          "finished": "2026-12-16T08:19:43.470401+00:00",
+          "latency_ms": null
+        },
+        {
+          "id": "f0db2377-15ed-4bd8-94b8-7a64cb31a9e6",
+          "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+          "request_id": "f7c7d784-5a57-46da-adc9-64eb95293dc8",
+          "revision": 2,
+          "user_text": "Actually, make that 7 PM",
+          "response": "Reminder set: call Rahul at 16 Dec 2026, 07:00 PM IST.",
+          "status": "completed",
+          "route": "action",
+          "created": "2026-12-16T08:19:43.470401+00:00",
+          "finished": "2026-12-16T08:19:44.503646+00:00",
+          "latency_ms": 1000
+        }
+      ],
+      "actions": [
+        {
+          "id": "f0db2377-15ed-4bd8-94b8-7a64cb31a9e6",
+          "revision": 2,
+          "reminder_id": "7fa33456-d57f-403d-9283-478273cef3da",
+          "task": "call Rahul",
+          "kind": "schedule",
+          "status": "executed",
+          "payload": "{\"kind\": \"schedule\", \"task\": \"call Rahul\", \"due_at\": \"2026-12-16T13:30:00+00:00\", \"display\": \"16 Dec 2026, 07:00 PM IST\", \"reminder_id\": \"7fa33456-d57f-403d-9283-478273cef3da\", \"correction\": true}"
+        },
+        {
+          "id": "28e900f1-6d18-4293-93a2-8bec60edc54e",
+          "revision": 1,
+          "reminder_id": "7fa33456-d57f-403d-9283-478273cef3da",
+          "task": "call Rahul",
+          "kind": "schedule",
+          "status": "invalidated",
+          "payload": "{\"kind\": \"schedule\", \"task\": \"call Rahul\", \"due_at\": \"2026-12-16T12:30:00+00:00\", \"display\": \"16 Dec 2026, 06:00 PM IST\", \"reminder_id\": \"7fa33456-d57f-403d-9283-478273cef3da\", \"correction\": false}"
+        }
+      ],
+      "reminders": [
+        {
+          "id": "7fa33456-d57f-403d-9283-478273cef3da",
+          "profile": "1ab7444e-6235-47ad-87d2-e803c00ef456",
+          "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+          "task": "call Rahul",
+          "due_at": "2026-12-16T13:30:00+00:00",
+          "display": "16 Dec 2026, 07:00 PM IST",
+          "status": "scheduled",
+          "action_id": "f0db2377-15ed-4bd8-94b8-7a64cb31a9e6",
+          "fired_at": null
+        }
+      ],
+      "facts": []
+    }
+  },
+  {
+    "scene": "6. Persistent memory across chats",
+    "state": {
+      "conversation": "ce431d71-25b6-4a78-a000-c5d83b6320c5",
+      "revision": 1,
+      "client_seq": 0,
+      "turns": [
+        {
+          "id": "7b1ad45c-56bd-4e34-8abb-7e9362831e48",
+          "conversation": "ce431d71-25b6-4a78-a000-c5d83b6320c5",
+          "request_id": "b5d6f8b6-2d94-402b-94c9-3d172a64ca78",
+          "revision": 1,
+          "user_text": "What is my name?",
+          "response": "Name: Nithish",
+          "status": "completed",
+          "route": "memory",
+          "created": "2026-12-16T08:19:44.605351+00:00",
+          "finished": "2026-12-16T08:19:44.624426+00:00",
+          "latency_ms": 0
+        }
+      ],
+      "actions": [],
+      "reminders": [
+        {
+          "id": "7fa33456-d57f-403d-9283-478273cef3da",
+          "profile": "1ab7444e-6235-47ad-87d2-e803c00ef456",
+          "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+          "task": "call Rahul",
+          "due_at": "2026-12-16T13:30:00+00:00",
+          "display": "16 Dec 2026, 07:00 PM IST",
+          "status": "scheduled",
+          "action_id": "f0db2377-15ed-4bd8-94b8-7a64cb31a9e6",
+          "fired_at": null
+        }
+      ],
+      "facts": [
+        {
+          "key": "name",
+          "value": "Nithish",
+          "version": 1,
+          "updated": "2026-12-16T08:19:44.592358+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "scene": "7. Correct conflicting information",
+    "state": {
+      "conversation": "2a6d3a0e-94af-4ef4-afb4-ff7f69881faa",
+      "revision": 1,
+      "client_seq": 0,
+      "turns": [
+        {
+          "id": "d371a803-4357-4ec4-8d1c-26533955b5c4",
+          "conversation": "2a6d3a0e-94af-4ef4-afb4-ff7f69881faa",
+          "request_id": "a5a95c46-2401-41d8-992d-5c0252aecc50",
+          "revision": 1,
+          "user_text": "Where do I live?",
+          "response": "City: Bengaluru",
+          "status": "completed",
+          "route": "memory",
+          "created": "2026-12-16T08:19:44.719560+00:00",
+          "finished": "2026-12-16T08:19:44.737750+00:00",
+          "latency_ms": 31
+        }
+      ],
+      "actions": [],
+      "reminders": [
+        {
+          "id": "7fa33456-d57f-403d-9283-478273cef3da",
+          "profile": "1ab7444e-6235-47ad-87d2-e803c00ef456",
+          "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+          "task": "call Rahul",
+          "due_at": "2026-12-16T13:30:00+00:00",
+          "display": "16 Dec 2026, 07:00 PM IST",
+          "status": "scheduled",
+          "action_id": "f0db2377-15ed-4bd8-94b8-7a64cb31a9e6",
+          "fired_at": null
+        }
+      ],
+      "facts": [
+        {
+          "key": "city",
+          "value": "Bengaluru",
+          "version": 2,
+          "updated": "2026-12-16T08:19:44.713848+00:00"
+        },
+        {
+          "key": "name",
+          "value": "Nithish",
+          "version": 1,
+          "updated": "2026-12-16T08:19:44.592358+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "scene": "8. Temporary context",
+    "state": {
+      "conversation": "617b3786-5186-4795-ae66-7a57ca8725b0",
+      "revision": 3,
+      "client_seq": 0,
+      "turns": [
+        {
+          "id": "78c86fd7-50ff-4023-bef8-6d50ddf21ef2",
+          "conversation": "617b3786-5186-4795-ae66-7a57ca8725b0",
+          "request_id": "33de470b-db31-435d-8f33-cb1636b3d9b0",
+          "revision": 1,
+          "user_text": "I prefer tea",
+          "response": "Saved your preference: tea. You can correct it any time.",
+          "status": "completed",
+          "route": "memory",
+          "created": "2026-12-16T08:19:44.771928+00:00",
+          "finished": "2026-12-16T08:19:44.777118+00:00",
+          "latency_ms": 0
+        },
+        {
+          "id": "9abc4dc8-2f5d-44d6-82c6-7eba791771d4",
+          "conversation": "617b3786-5186-4795-ae66-7a57ca8725b0",
+          "request_id": "063833f3-a4df-41d1-989e-f4c9499ca72c",
+          "revision": 2,
+          "user_text": "For this chat, I prefer coffee",
+          "response": "I’ll use coffee as your preference for this conversation only.",
+          "status": "completed",
+          "route": "context",
+          "created": "2026-12-16T08:19:44.785569+00:00",
+          "finished": "2026-12-16T08:19:44.785569+00:00",
+          "latency_ms": 0
+        },
+        {
+          "id": "3662094a-83b3-4e1b-a9a0-364cce13f403",
+          "conversation": "617b3786-5186-4795-ae66-7a57ca8725b0",
+          "request_id": "6ae5ec61-15c7-4243-8a2a-0b90c4bb1ac5",
+          "revision": 3,
+          "user_text": "What is my preference?",
+          "response": "Preference: coffee",
+          "status": "completed",
+          "route": "memory",
+          "created": "2026-12-16T08:19:44.803167+00:00",
+          "finished": "2026-12-16T08:19:44.803167+00:00",
+          "latency_ms": 0
+        }
+      ],
+      "actions": [],
+      "reminders": [
+        {
+          "id": "7fa33456-d57f-403d-9283-478273cef3da",
+          "profile": "1ab7444e-6235-47ad-87d2-e803c00ef456",
+          "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+          "task": "call Rahul",
+          "due_at": "2026-12-16T13:30:00+00:00",
+          "display": "16 Dec 2026, 07:00 PM IST",
+          "status": "scheduled",
+          "action_id": "f0db2377-15ed-4bd8-94b8-7a64cb31a9e6",
+          "fired_at": null
+        }
+      ],
+      "facts": [
+        {
+          "key": "city",
+          "value": "Bengaluru",
+          "version": 2,
+          "updated": "2026-12-16T08:19:44.713848+00:00"
+        },
+        {
+          "key": "name",
+          "value": "Nithish",
+          "version": 1,
+          "updated": "2026-12-16T08:19:44.592358+00:00"
+        },
+        {
+          "key": "preference",
+          "value": "tea",
+          "version": 1,
+          "updated": "2026-12-16T08:19:44.777118+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "scene": "9. New conversation, original preference",
+    "state": {
+      "conversation": "f8892a49-d188-4220-af7f-bd7f65932dda",
+      "revision": 1,
+      "client_seq": 0,
+      "turns": [
+        {
+          "id": "4af0d734-3b0a-4c83-aea1-a35939375032",
+          "conversation": "f8892a49-d188-4220-af7f-bd7f65932dda",
+          "request_id": "b44749a5-5a09-466c-b504-6eebefd13fae",
+          "revision": 1,
+          "user_text": "What is my preference?",
+          "response": "Preference: tea",
+          "status": "completed",
+          "route": "memory",
+          "created": "2026-12-16T08:19:44.853829+00:00",
+          "finished": "2026-12-16T08:19:44.853829+00:00",
+          "latency_ms": 0
+        }
+      ],
+      "actions": [],
+      "reminders": [
+        {
+          "id": "7fa33456-d57f-403d-9283-478273cef3da",
+          "profile": "1ab7444e-6235-47ad-87d2-e803c00ef456",
+          "conversation": "e006916c-d63c-421a-a782-945bec530f01",
+          "task": "call Rahul",
+          "due_at": "2026-12-16T13:30:00+00:00",
+          "display": "16 Dec 2026, 07:00 PM IST",
+          "status": "scheduled",
+          "action_id": "f0db2377-15ed-4bd8-94b8-7a64cb31a9e6",
+          "fired_at": null
+        }
+      ],
+      "facts": [
+        {
+          "key": "city",
+          "value": "Bengaluru",
+          "version": 2,
+          "updated": "2026-12-16T08:19:44.713848+00:00"
+        },
+        {
+          "key": "name",
+          "value": "Nithish",
+          "version": 1,
+          "updated": "2026-12-16T08:19:44.592358+00:00"
+        },
+        {
+          "key": "preference",
+          "value": "tea",
+          "version": 1,
+          "updated": "2026-12-16T08:19:44.777118+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "route_decisions": [
+      [
+        "Hello",
+        "local"
+      ],
+      [
+        "Compare local and cloud model architecture",
+        "cloud"
+      ],
+      [
+        "Compare confidential documents",
+        "local"
+      ]
+    ]
+  }
+]

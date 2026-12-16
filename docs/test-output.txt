@@ -1,0 +1,32 @@
+test_19_http_contract_and_static (tests.test_reliability.APIIntegration.test_19_http_contract_and_static) ... ok
+test_01_interrupt_stream (tests.test_reliability.Reliability.test_01_interrupt_stream) ... ok
+test_02_rahul_interrupt_action (tests.test_reliability.Reliability.test_02_rahul_interrupt_action) ... Executing <Task finished name='Task-37' coro=<Reliability.asyncSetUp() done, defined at C:\Users\choda\langent\tests\test_reliability.py:44> result=None created at C:\Users\choda\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py:100> took 0.109 seconds
+ok
+test_03_concurrent_same_conversation (tests.test_reliability.Reliability.test_03_concurrent_same_conversation) ... Executing <Task finished name='Task-45' coro=<Reliability.test_03_concurrent_same_conversation() done, defined at C:\Users\choda\langent\tests\test_reliability.py:92> result=None created at C:\Users\choda\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py:100> took 0.234 seconds
+ok
+test_04_network_failure_before_tokens (tests.test_reliability.Reliability.test_04_network_failure_before_tokens) ... Model local failed: ConnectError
+ok
+test_05_cloud_midstream_failure_fallback (tests.test_reliability.Reliability.test_05_cloud_midstream_failure_fallback) ... Model cloud failed: ReadError
+ok
+test_06_duplicate_request_and_duplicate_commit (tests.test_reliability.Reliability.test_06_duplicate_request_and_duplicate_commit) ... ok
+test_07_memory_across_conversations (tests.test_reliability.Reliability.test_07_memory_across_conversations) ... ok
+test_08_memory_conflicting_correction (tests.test_reliability.Reliability.test_08_memory_conflicting_correction) ... ok
+test_09_temporary_context (tests.test_reliability.Reliability.test_09_temporary_context) ... ok
+test_10_concurrent_memory_writes_latest_wins (tests.test_reliability.Reliability.test_10_concurrent_memory_writes_latest_wins) ... Executing <Task finished name='Task-91' coro=<Reliability.asyncSetUp() done, defined at C:\Users\choda\langent\tests\test_reliability.py:44> result=None created at C:\Users\choda\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py:100> took 0.109 seconds
+ok
+test_11_stale_stop_and_profile_isolation (tests.test_reliability.Reliability.test_11_stale_stop_and_profile_isolation) ... ok
+test_12_committed_reminder_correction (tests.test_reliability.Reliability.test_12_committed_reminder_correction) ... ok
+test_13_recovery_and_no_unsafe_retry (tests.test_reliability.Reliability.test_13_recovery_and_no_unsafe_retry) ... ok
+test_14_due_once (tests.test_reliability.Reliability.test_14_due_once) ... ok
+test_15_history_and_relevant_memory_retrieval (tests.test_reliability.Reliability.test_15_history_and_relevant_memory_retrieval) ... ok
+test_16_invalid_time_no_action (tests.test_reliability.Reliability.test_16_invalid_time_no_action) ... Executing <Task finished name='Task-129' coro=<Reliability.asyncSetUp() done, defined at C:\Users\choda\langent\tests\test_reliability.py:44> result=None created at C:\Users\choda\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py:100> took 0.125 seconds
+ok
+test_17_router (tests.test_reliability.Reliability.test_17_router) ... ok
+test_18_independent_conversations (tests.test_reliability.Reliability.test_18_independent_conversations) ... Executing <Task finished name='Task-140' coro=<Reliability.asyncSetUp() done, defined at C:\Users\choda\langent\tests\test_reliability.py:44> result=None created at C:\Users\choda\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py:100> took 0.109 seconds
+ok
+test_20_delayed_browser_request_rejected (tests.test_reliability.Reliability.test_20_delayed_browser_request_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 5.828s
+
+OK

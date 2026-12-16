@@ -1,0 +1,40 @@
+digraph Langent {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.35, nodesep=0.42, ranksep=0.58,
+         fontname="Segoe UI", fontsize=22, label="Langent  |  Revision-safe conversational AI", labelloc=t, fontcolor="#182936", splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#edf4f3", color="#9ab7b4", fontname="Segoe UI", fontsize=12, margin="0.22,0.15", fontcolor="#182936"];
+  edge [color="#537783", fontname="Segoe UI", fontsize=10, fontcolor="#3e5d69", arrowsize=0.7];
+  browser [label="Browser / text interface\nSend · Stop · Correct · Poll state",fillcolor="#172635",fontcolor="white",color="#172635"];
+  api [label="FastAPI\nValidate profile, request ID, client sequence"];
+  accept [label="ACCEPT TRANSACTION\nIncrement conversation revision\nInvalidate prior generating turn and pending action",fillcolor="#cce9e3",color="#238575"];
+  dispatch [label="Async turn coordinator\nCancel prior coroutine · check current revision"];
+  intent [label="Deterministic intent allowlist\nReminder / Memory / Clarification"];
+  context [label="Context builder\nLast 12 completed turns + relevant current facts"];
+  router [label="Policy router\nComplexity + consent + privacy heuristic"];
+  local [label="Local Ollama\nQwen2:7B or smaller configured model"];
+  cloud [label="Cloud LLM\nOpenAI-compatible streaming API", fillcolor="#e6eef7", color="#a2b6ce"];
+  stage [label="Pending reminder plan / fact update\nNo external effect yet", fillcolor="#fff5df",color="#c5ab70"];
+  stream [label="Stream text into turn row\nReject stale revision on every write"];
+  commit [label="COMMIT TRANSACTION\nCurrent revision AND generating status?\nAtomically commit response + action or fact",fillcolor="#cce9e3",color="#238575"];
+  db [shape=cylinder,label="SQLite durable state\nTurns · request IDs · actions\nReminders · versioned facts",fillcolor="#f2f5f7",color="#7994a1"];
+  due [label="Reminder scheduler\nScheduled → fired, once\nIn-app only",fillcolor="#f2f5f7",color="#7994a1"];
+  browser -> api [label="POST message / stop"];
+  api -> accept;
+  accept -> db [label="BEGIN IMMEDIATE", constraint=false];
+  accept -> dispatch;
+  dispatch -> intent;
+  dispatch -> context [label="ordinary conversation"];
+  intent -> stage;
+  context -> router;
+  router -> local [label="default / private / simple"];
+  router -> cloud [label="complex + opted in"];
+  cloud -> local [label="one text-only fallback",style=dashed,constraint=false];
+  local -> stream; cloud -> stream;
+  stage -> commit; stream -> commit;
+  db -> context [label="read latest",constraint=false];
+  commit -> db [label="atomic write"];
+  db -> due [label="due scheduled rows"];
+  db -> api [label="authoritative snapshot",style=dashed,constraint=false];
+  api -> browser [label="GET state every 300 ms",style=dashed,constraint=false];
+  {rank=same; intent; context}
+  {rank=same; local; cloud; stage}
+}

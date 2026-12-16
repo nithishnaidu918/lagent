@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121c29">
+<title>Langent — Conversational AI</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">L</span><div>langent<span class="brand-sub">Conversational AI</span></div></div>
+    <button id="newChat" class="new-chat"><span>+</span> New conversation</button>
+    <div class="section-label">Workspace</div>
+    <button class="nav active" data-tab="chat">Conversation</button>
+    <button class="nav" data-tab="memory">Saved memory</button>
+    <button class="nav" data-tab="audit">Action audit</button>
+    <div class="sidebar-bottom">
+      <div class="section-label">Inference</div>
+      <div id="modelName" class="model-name">Loading configuration…</div>
+      <label class="toggle"><input type="checkbox" id="cloud"><span>Allow cloud routing</span></label>
+      <p class="small">When enabled, complex requests may send this conversation and relevant memory to the cloud model.</p>
+      <span id="connection" class="connection"><i></i> Connecting</span>
+    </div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow">Assistant workspace</div><h1 id="pageTitle">Conversation</h1></div><div class="header-right"><span id="simulation" class="simulation" hidden>Simulation mode</span><span id="revision" class="revision">Revision 0</span></div></header>
+    <div id="connectionAlert" class="alert" hidden></div>
+    <section id="chatTab" class="tab chat-tab">
+      <div id="chat" class="messages" aria-live="polite"></div>
+      <div class="composer-wrap">
+        <div id="retryNotice" class="retry-notice" hidden>Delivery was not confirmed. <button id="retry">Retry same request</button></div>
+        <form id="composer" class="composer">
+          <textarea id="input" placeholder="Ask a question or give an instruction…" aria-label="Message" rows="2" maxlength="6000"></textarea>
+          <div class="composer-actions"><span id="generation" class="generation">Ready</span><button type="button" id="stop" class="stop" disabled>Stop</button><button id="send" class="send" type="submit">Send <span>↑</span></button></div>
+        </form>
+        <p class="footnote">Send a new message at any time to interrupt the current response. Reminders use IST.</p>
+      </div>
+    </section>
+    <section id="memoryTab" class="tab panel-tab" hidden><h2>Persistent profile</h2><p>Current values across conversations. Corrections replace the previous version.</p><div id="memoryList"></div></section>
+    <section id="auditTab" class="tab panel-tab" hidden><h2>Action ledger</h2><p>Only actions committed for the current revision are executed.</p><div id="auditList"></div><h2 style="margin-top:28px">Scheduled reminders</h2><div id="auditReminders"></div></section>
+  </main>
+  <aside class="inspector">
+    <div class="inspector-head"><h2>Activity</h2><span class="live-dot"></span></div>
+    <section class="inspector-section"><div class="section-label light">Reminders</div><div id="reminders"></div></section>
+    <section class="inspector-section"><div class="section-label light">Latest action</div><div id="latestAction"></div></section>
+    <section class="inspector-section"><div class="section-label light">Memory</div><div id="memoryPreview"></div></section>
+    <div class="inspector-footer"><span class="shield">✓</span><div><strong>Revision protected</strong><p>Stale work cannot commit.</p></div></div>
+  </aside>
+</div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
